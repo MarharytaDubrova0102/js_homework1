@@ -1,0 +1,165 @@
+{
+  "info": {
+    "_postman_id": "39876dd9-353a-4aa5-9651-b67ccd584d4d",
+    "name": "Postman Homework18.1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24214928"
+  },
+  "item": [
+    {
+      "name": "Book ISBN Numbers",
+      "item": [
+        {
+          "name": "Is Valid ISBN13 Number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//Test 1 Check responce status\r",
+                  "pm.test(\"Check responce status code 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "//Test 2 Check there is no false in responce\r",
+                  "pm.test(\"Check there is no false in responce\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.not.include(\"false\");\r",
+                  "});\r",
+                  "//Test 3 Check there is true in responce\r",
+                  "pm.test(\"Check there is true in responce\", function() {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"true\");\r",
+                  "});\r",
+                  "//Test 4 Check the responce time\r",
+                  "pm.test(\"Check there responce time is less 160ms\", function() {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "//Test 5 IsValidISBN13Result tag exists in response\r",
+                  "pm.test(\"Check key tags are present in response\", function () {\r",
+                  "    let xml = pm.response.text();\r",
+                  "    \r",
+                  "    pm.expect(xml.includes(\"<m:IsValidISBN13Result>\")).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n  <soap:Body>\r\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\r\n      <sISBN>978-1-4612-9090-2</sISBN>\r\n    </IsValidISBN13>\r\n  </soap:Body>\r\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+              "protocol": "http",
+              "host": [
+                "webservices",
+                "daehosting",
+                "com"
+              ],
+              "path": [
+                "services",
+                "isbnservice.wso"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Is Valid ISBN10 Number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//Test 1 Check if response contains Envelope tag\r",
+                  "pm.test(\"Check Response has Envelope tag\", function () {\r",
+                  "    let xml = pm.response.text();\r",
+                  "    pm.expect(xml.includes(\"<soap:Envelope \")).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  "//Test 2 Check IsValidISBN10Result tag is present\r",
+                  "pm.test(\"IsValidISBN10Result tag is present\", function () {\r",
+                  "    let xml = pm.response.text();\r",
+                  "    pm.expect(xml.includes(\"<m:IsValidISBN10Result>\")).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  "//Test 3 Check IsValidISBN10Result is true\r",
+                  "pm.test(\"IsValidISBN10Result is true\", function () {\r",
+                  "    let xml = pm.response.text();\r",
+                  "    pm.expect(xml.includes(\"<m:IsValidISBN10Result>true</m:IsValidISBN10Result>\")).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  "//Test 4 Check response has Body tag\r",
+                  "pm.test(\"Response has Body tag\", function () {\r",
+                  "    let xml = pm.response.text();\r",
+                  "    pm.expect(xml.includes(\"<soap:Body>\")).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  "// Test 5 Check response body is not empty\r",
+                  "pm.test(\"Response body is not empty\", function () {\r",
+                  "    let xml = pm.response.text();\r",
+                  "    pm.expect(xml.length).to.be.above(0);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n  <soap:Body>\r\n    <IsValidISBN10 xmlns=\"http://webservices.daehosting.com/ISBN\">\r\n      <sISBN>0-19-852663-6</sISBN>\r\n    </IsValidISBN10>\r\n  </soap:Body>\r\n</soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://webservices.daehosting.com/services/isbnservice.wso",
+              "protocol": "http",
+              "host": [
+                "webservices",
+                "daehosting",
+                "com"
+              ],
+              "path": [
+                "services",
+                "isbnservice.wso"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
